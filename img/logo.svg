@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Logo Tienda El Ahorro">
+  <rect width="48" height="48" rx="10" fill="#f4c542"/>
+  <path d="M10 14h5l4 17h18l4-12H18" fill="none" stroke="#14543d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="21" cy="37" r="2.6" fill="#14543d"/>
+  <circle cx="35" cy="37" r="2.6" fill="#14543d"/>
+</svg>

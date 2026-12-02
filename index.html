@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  Proyecto: Sistema de ventas "Tienda El Ahorro"
+  Estudiante: Jade Oroná - 7mo 5ta - EET N°1 Coronel Brandsen
+  Docente: Carabelli
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda El Ahorro - Sistema de ventas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO con el título de la tienda -->
+  <header id="encabezado">
+    <img src="img/logo.svg" alt="Logo de Tienda El Ahorro" width="48" height="48">
+    <div>
+      <h1>Tienda El Ahorro</h1>
+      <p>Sistema de ventas - Coronel Brandsen</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECCIÓN 1: registro de productos -->
+    <section id="seccion-productos">
+      <h2>Registrar producto</h2>
+      <form id="form-producto">
+        <div class="campo">
+          <label for="prod-codigo">Código</label>
+          <input type="text" id="prod-codigo" placeholder="Ej: A001">
+        </div>
+        <div class="campo">
+          <label for="prod-nombre">Nombre</label>
+          <input type="text" id="prod-nombre" placeholder="Ej: Yerba mate 1kg">
+        </div>
+        <div class="campo">
+          <label for="prod-precio">Precio unitario ($)</label>
+          <input type="number" id="prod-precio" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="campo">
+          <label for="prod-stock">Stock disponible</label>
+          <input type="number" id="prod-stock" min="0" step="1" placeholder="0">
+        </div>
+        <div class="campo">
+          <label for="prod-categoria">Categoría</label>
+          <select id="prod-categoria">
+            <option value="">Elegí una categoría</option>
+            <option value="Almacén">Almacén</option>
+            <option value="Bebidas">Bebidas</option>
+            <option value="Lácteos">Lácteos</option>
+            <option value="Limpieza">Limpieza</option>
+            <option value="Electro">Electro</option>
+          </select>
+        </div>
+        <button type="submit" id="btn-agregar-producto" class="btn btn-principal">Guardar producto</button>
+      </form>
+      <p id="msg-producto" class="mensaje" role="status"></p>
+
+      <h3>Productos disponibles</h3>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th><th>Producto</th><th>Categoría</th>
+              <th>Precio</th><th>Stock</th><th>Cantidad</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="lista-productos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: carrito de compras -->
+    <section id="seccion-carrito">
+      <h2>Carrito de compras</h2>
+      <p id="carrito-vacio" class="vacio">El carrito está vacío. Agregá productos de la lista.</p>
+      <div class="tabla-scroll">
+        <table id="tabla-carrito">
+          <thead>
+            <tr>
+              <th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="lista-carrito"></tbody>
+        </table>
+      </div>
+      <p class="total-vivo">Total parcial: <strong id="total-parcial">$0,00</strong></p>
+      <button type="button" id="btn-vaciar" class="btn btn-secundario">Vaciar carrito</button>
+      <p id="msg-carrito" class="mensaje" role="status"></p>
+    </section>
+
+    <!-- SECCIÓN 3: descuentos y totales -->
+    <section id="seccion-totales">
+      <h2>Descuentos y totales</h2>
+      <form id="form-venta" action="procesar_venta.php" method="post">
+        <div class="campo">
+          <label for="cli-nombre">Nombre del cliente</label>
+          <input type="text" id="cli-nombre" name="cliente" placeholder="Nombre y apellido">
+        </div>
+        <div class="campo">
+          <label for="cli-dni">DNI</label>
+          <input type="text" id="cli-dni" name="dni" inputmode="numeric" placeholder="Solo números">
+        </div>
+        <div class="campo">
+          <label for="cli-email">Email</label>
+          <input type="email" id="cli-email" name="email" placeholder="cliente@correo.com">
+        </div>
+        <div class="campo">
+          <label for="forma-pago">Forma de pago</label>
+          <select id="forma-pago" name="pago">
+            <option value="">Elegí una opción</option>
+            <option value="contado">Contado (10% de descuento)</option>
+            <option value="debito">Tarjeta de débito</option>
+            <option value="credito">Tarjeta de crédito</option>
+          </select>
+        </div>
+        <div class="campo campo-check">
+          <input type="checkbox" id="cli-frecuente" name="frecuente" value="si">
+          <label for="cli-frecuente">Cliente frecuente (5% de descuento)</label>
+        </div>
+        <div class="campo campo-ancho">
+          <label for="cli-obs">Observaciones</label>
+          <textarea id="cli-obs" name="observaciones" rows="2" placeholder="Opcional"></textarea>
+        </div>
+
+        <!-- Campos ocultos: JavaScript los completa antes de enviar al PHP -->
+        <input type="hidden" id="h-subtotal" name="subtotal">
+        <input type="hidden" id="h-descuento" name="descuento">
+        <input type="hidden" id="h-items" name="items">
+
+        <div class="acciones">
+          <button type="button" id="btn-finalizar" class="btn btn-principal">Finalizar venta y generar ticket</button>
+          <button type="submit" id="btn-enviar-php" class="btn btn-secundario">Enviar al servidor (PHP)</button>
+        </div>
+      </form>
+      <p id="msg-venta" class="mensaje" role="status"></p>
+
+      <dl id="resumen-totales">
+        <div><dt>Subtotal</dt><dd id="res-subtotal">$0,00</dd></div>
+        <div><dt>Descuento (<span id="res-porcentaje">0</span>%)</dt><dd id="res-descuento">-$0,00</dd></div>
+        <div><dt>IVA (21%)</dt><dd id="res-iva">$0,00</dd></div>
+        <div class="fila-total"><dt>Total final</dt><dd id="res-total">$0,00</dd></div>
+      </dl>
+      <ul id="detalle-descuentos"></ul>
+    </section>
+
+    <!-- SECCIÓN 4: ticket de venta -->
+    <section id="seccion-ticket">
+      <h2>Ticket de venta</h2>
+      <p id="ticket-vacio" class="vacio">Todavía no se generó ningún ticket.</p>
+      <article id="ticket" hidden></article>
+      <button type="button" id="btn-imprimir" class="btn btn-secundario" hidden>Imprimir ticket</button>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA con los datos del estudiante -->
+  <footer id="pie">
+    <p>Desarrollado por <strong>Jade Oroná</strong> - 7mo 5ta</p>
+    <p>EET N°1 Coronel Brandsen - Diseño e Implementación de Sitios Web - Docente: Carabelli - 2026</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
